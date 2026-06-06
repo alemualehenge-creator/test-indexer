@@ -1,7 +1,7 @@
 import { USDC } from "generated";
 
 USDC.Transfer.handler(async ({ event, context }) => {
-  const transfer = {
+  const entity = {
     id: event.transaction.hash + "-" + event.logIndex.toString(),
     from: event.params.from,
     to: event.params.to,
@@ -9,5 +9,5 @@ USDC.Transfer.handler(async ({ event, context }) => {
     blockNumber: event.block.number,
     transactionHash: event.transaction.hash,
   };
-  context.Transfer.set(transfer);
+  context.Transfer.set(entity);
 });
